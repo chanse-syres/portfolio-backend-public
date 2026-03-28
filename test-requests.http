@@ -1,0 +1,105 @@
+### CREATE five video game documents.
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Crusader Kings 3",
+    "year": 2020,
+    "genre": "Grand Strategy",
+    "platforms": ["PC", "Xbox"]
+}
+
+### CREATE 2
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Madden 23",
+    "year": 2022,
+    "genre": "Sports",
+    "platforms": ["PC", "Xbox", "PlayStation"]
+}
+
+### CREATE 3
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Vigor",
+    "year": 2019,
+    "genre": "Shooter",
+    "platforms": ["PC", "Xbox", "PlayStation"]
+}
+
+### CREATE 4
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Mount & Blade II: Bannerlord",
+    "year": 2020,
+    "genre": "Action RPG",
+    "platforms": ["PC", "Xbox"]
+}
+
+### CREATE 5
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Diablo IV",
+    "year": 2023,
+    "genre": "Action RPG",
+    "platforms": ["PC", "Xbox", "PlayStation"]
+}
+
+### CREATE 6
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "The Witcher 3: Wild Hunt",
+    "year": 2015,
+    "genre": "Action RPG",
+    "platforms": ["PC", "Xbox One", "PlayStation 4", "Nintendo Switch"]
+}
+
+### CREATE 7
+POST http://localhost:3000/videoGames HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Starfield",
+    "year": 2023,
+    "genre": "Sci-Fi RPG",
+    "platforms": ["PC", "Xbox Series X/S"]
+}
+
+### RETRIEVE all video game documents.
+GET http://localhost:3000/videoGames HTTP/1.1
+
+
+
+### RETRIEVE a video game by its ID.
+### Replace the following ID with one that exists in your collection.
+GET http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
+
+
+### UPDATE one video game's details, by ID.
+### Replace the ID in the following request with one that exists
+### and update the details:
+PUT http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
+content-type: application/json
+
+{
+    "title": "The Witcher 3: Wild Hunt",
+    "year": 2017,
+    "genre": "Real life",
+    "platforms": ["PC", "Xbox One", "PlayStation 4"]
+}
+
+### DELETE a video game by ID (responds with nothing if successful):
+DELETE http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
+
+### RETRIEVE all documents (responds with 4 or the original 5):
+GET http://localhost:3000/videoGames HTTP/1.1

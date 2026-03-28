@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: portfolio-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node games-controller.mjs
+    envVars:
+      - key: MONGODB_CONNECT_STRING
+        sync: false
+      - key: PORT
+        value: 3000
