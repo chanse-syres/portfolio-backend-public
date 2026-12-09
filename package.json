@@ -6,23 +6,20 @@
   "type": "module",
   "scripts": {
     "start": "node games-controller.mjs",
-    "dev": "nodemon games-controller.mjs",
-    "test": "echo \"no tests\" && exit 0"
+    "dev": "node --watch games-controller.mjs",
+    "test": "node --test"
   },
   "author": "Chanse Syres",
   "license": "ISC",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
     "express": "^4.18.2",
-    "mongoose": "^6.9.1",
-    "nodemailer": "^7.0.10",
+    "mongoose": "^9.13.3",
+    "nodemailer": "^10.6.5",
     "stripe": "^20.2.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.1"
   }
 }

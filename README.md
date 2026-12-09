@@ -64,7 +64,7 @@ This project demonstrates and builds practical full-stack/backend skills in:
 ### Middleware and tooling
 - **cors**
 - **dotenv**
-- **nodemon** (development)
+- **Node.js watch mode** (development)
 
 ### Hosting/deployment
 - **Render** (configured via `render.yaml`)
@@ -80,7 +80,7 @@ This project demonstrates and builds practical full-stack/backend skills in:
 ## Local development
 
 ### Prerequisites
-- Node.js 20+
+- Node.js 20.19+
 - A MongoDB connection string
 - Stripe keys (for payment flow)
 - Brevo and/or SMTP credentials (for email flow)
@@ -119,3 +119,7 @@ The service runs on `process.env.PORT` (defaults to `3000`).
 
 - Stripe webhook route is intentionally registered before JSON body parsing so signature verification can use raw request bodies.
 - CORS origins can be controlled with `SITE_ORIGIN` as a comma-separated env var.
+
+## Collection access
+
+Anyone can browse the collection. Creating, updating and deleting records requires an owner token in the `Authorization: Bearer <token>` header. Set `MONGODB_CONNECT_STRING` and `COLLECTION_WRITE_TOKEN` in the backend environment or Render's secret settings. Generate the token with 32 random bytes, for example `openssl rand -hex 32`. Use HTTPS when sending it to a hosted API. With an empty or invalid token setting the collection is read-only.

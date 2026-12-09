@@ -10,10 +10,7 @@ function isValidObjectId(id) {
 }
 
 // Connect based on the .env file parameters.
-mongoose.connect(
-    process.env.MONGODB_CONNECT_STRING,
-    { useNewUrlParser: true, useUnifiedTopology: true
-});
+mongoose.connect(process.env.MONGODB_CONNECT_STRING);
 const db = mongoose.connection;
 
 // Confirm that the database has connected and print a message in the console.
@@ -62,7 +59,7 @@ const retrieveGameByID = async (_id) => {
     if (!isValidObjectId(_id)) {
         throw new Error('Invalid game ID format');
     }
-    const query = games.findById({_id: _id});
+    const query = games.findById(_id);
     return query.exec();
 }
 
