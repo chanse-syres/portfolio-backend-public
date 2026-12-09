@@ -8,6 +8,6 @@ services:
       - key: MONGODB_CONNECT_STRING
         sync: false
       - key: COLLECTION_WRITE_TOKEN
-        sync: false
+        generateValue: true
       - key: PORT
         value: 3000

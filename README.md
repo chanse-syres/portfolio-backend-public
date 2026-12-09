@@ -122,4 +122,4 @@ The service runs on `process.env.PORT` (defaults to `3000`).
 
 ## Collection access
 
-Anyone can browse the collection. Creating, updating and deleting records requires an owner token in the `Authorization: Bearer <token>` header. Set `MONGODB_CONNECT_STRING` and `COLLECTION_WRITE_TOKEN` in the backend environment or Render's secret settings. Generate the token with 32 random bytes, for example `openssl rand -hex 32`. Use HTTPS when sending it to a hosted API. With an empty or invalid token setting the collection is read-only.
+Anyone can browse the collection. Creating, updating and deleting records requires an owner token in the `Authorization: Bearer <token>` header. Set `MONGODB_CONNECT_STRING` in the backend environment. The Render Blueprint generates a 32-byte Base64 `COLLECTION_WRITE_TOKEN` if the service has none. The owner can retrieve the token from the service's Environment page. On a manually managed service, set a random 32-byte token, for example with `openssl rand -hex 32`. Use HTTPS when sending it to a hosted API. With an empty or invalid token setting the collection is read-only.
