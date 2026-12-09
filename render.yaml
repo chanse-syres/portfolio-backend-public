@@ -7,5 +7,7 @@ services:
     envVars:
       - key: MONGODB_CONNECT_STRING
         sync: false
+      - key: COLLECTION_WRITE_TOKEN
+        generateValue: true
       - key: PORT
         value: 3000

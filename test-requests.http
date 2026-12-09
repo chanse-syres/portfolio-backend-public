@@ -1,5 +1,6 @@
 ### CREATE five video game documents.
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -11,6 +12,7 @@ content-type: application/json
 
 ### CREATE 2
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -22,6 +24,7 @@ content-type: application/json
 
 ### CREATE 3
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -33,6 +36,7 @@ content-type: application/json
 
 ### CREATE 4
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -44,6 +48,7 @@ content-type: application/json
 
 ### CREATE 5
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -55,6 +60,7 @@ content-type: application/json
 
 ### CREATE 6
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -66,6 +72,7 @@ content-type: application/json
 
 ### CREATE 7
 POST http://localhost:3000/videoGames HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -89,6 +96,7 @@ GET http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
 ### Replace the ID in the following request with one that exists
 ### and update the details:
 PUT http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 content-type: application/json
 
 {
@@ -100,6 +108,7 @@ content-type: application/json
 
 ### DELETE a video game by ID (responds with nothing if successful):
 DELETE http://localhost:3000/videoGames/656d6459e3928d53c0fee869 HTTP/1.1
+Authorization: Bearer {{$processEnv COLLECTION_WRITE_TOKEN}}
 
 ### RETRIEVE all documents (responds with 4 or the original 5):
 GET http://localhost:3000/videoGames HTTP/1.1

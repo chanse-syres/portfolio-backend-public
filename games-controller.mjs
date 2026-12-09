@@ -4,6 +4,7 @@ import 'dotenv/config';
 import express from 'express';
 import * as games from './games-model.mjs';
 import cors from 'cors';
+import { collectionAccess } from './collection-access.mjs';
 import nodemailer from 'nodemailer'; // ########################################################Added 11/15/2025
 import { registerContactRoutes } from './contact-controller.mjs'; // ########################################################Added 11/16/2025
 
@@ -47,6 +48,7 @@ registerOrderWebhookRoute(app, mailer);
 // ✅ IMPORTANT: Stripe webhook must be registered BEFORE body parsers (end)
 
 // ✅ IMPORTANT: moved from line 29 01/18/2026
+app.use('/videoGames', collectionAccess);
 app.use(express.json()); //
 app.use(express.urlencoded({ extended: true })); // REST needs JSON MIME type. ############################################ changed from app.use(express.json()); to app.use(express.urlencoded({ extended: true })) on 11/15/2025
 // ✅ IMPORTANT: moved from line 30 01/18/2026
